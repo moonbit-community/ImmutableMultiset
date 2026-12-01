@@ -47,7 +47,7 @@ pub fn[T : Eq + Hash] ImmutableHashMultiset::contains(
 /// }
 /// ```
 pub fn[T] ImmutableHashMultiset::new() -> ImmutableHashMultiset[T] {
-  { map: @hashmap.new(), size: 0, }
+  { map: @hashmap.empty(), size: 0, }
 }
 
 ///|
@@ -99,7 +99,10 @@ pub fn[T : Eq + Hash] ImmutableHashMultiset::add(
     abort("times must be 1 or greater")
   }
   let element_count = self.count(item)
-  { map: self.map.add(item, element_count + times), size: self.size + times, }
+  {
+    map: self.map.insert(item, element_count + times),
+    size: self.size + times,
+  }
 }
 
 ///|
@@ -130,7 +133,7 @@ pub fn[T : Eq + Hash] ImmutableHashMultiset::set(
   } else {
     self.size - count + times
   }
-  { map: self.map.add(item, times), size: new_size, }
+  { map: self.map.insert(item, times), size: new_size, }
 }
 
 ///|
@@ -161,7 +164,10 @@ pub fn[T : Eq + Hash] ImmutableHashMultiset::remove(
   if times == -1 {
     { map: self.map.remove(item), size: self.size - element_count, }
   } else if element_count > times {
-    { map: self.map.add(item, element_count - times), size: self.size - times, }
+    {
+      map: self.map.insert(item, element_count - times),
+      size: self.size - times,
+    }
   } else {
     { map: self.map.remove(item), size: self.size - element_count, }
   }

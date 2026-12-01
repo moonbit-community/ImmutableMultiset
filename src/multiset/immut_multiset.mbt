@@ -53,7 +53,7 @@ test "ImmutableMultiset::new" {
 ///|
 /// ```
 pub fn[T] ImmutableMultiset::new() -> ImmutableMultiset[T] {
-  { map: @sorted_map.new(), size: 0, }
+  { map: @sorted_map.empty(), size: 0, }
 }
 
 ///|
@@ -109,7 +109,10 @@ pub fn[T : Compare] ImmutableMultiset::add(
     abort("times must be 1 or greater")
   }
   let element_count = self.count(item)
-  { map: self.map.add(item, element_count + times), size: self.size + times, }
+  {
+    map: self.map.insert(item, element_count + times),
+    size: self.size + times,
+  }
 }
 
 ///|
@@ -142,7 +145,7 @@ pub fn[T : Compare] ImmutableMultiset::set(
   } else {
     self.size - count + times
   }
-  { map: self.map.add(item, times), size: new_size, }
+  { map: self.map.insert(item, times), size: new_size, }
 }
 
 ///|
@@ -171,7 +174,10 @@ pub fn[T : Compare] ImmutableMultiset::remove(
   }
   let element_count = self.count(item)
   if element_count > times {
-    { map: self.map.add(item, element_count - times), size: self.size - times, }
+    {
+      map: self.map.insert(item, element_count - times),
+      size: self.size - times,
+    }
   } else {
     { map: self.map.remove(item), size: self.size - element_count, }
   }
@@ -407,7 +413,7 @@ pub fn[T : Compare] ImmutableMultiset::union(
 /// }
 /// ```
 pub fn[T] ImmutableMultiset::elems(self : ImmutableMultiset[T]) -> Iter[T] {
-  self.map.keys_as_iter()
+  self.map.keys()
 }
 
 ///|
