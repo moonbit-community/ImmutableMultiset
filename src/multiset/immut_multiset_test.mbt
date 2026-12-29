@@ -36,12 +36,14 @@ test "ImmuntableMultiset::add/multiple" {
 }
 
 ///|
-test "panic ImmuntableMultiset::add/zero" {
+#panic
+test "ImmuntableMultiset::add/zero" {
   let _ = @multiset.ImmutableMultiset::new().add(1, times=0)
 }
 
 ///|
-test "panic ImmuntableMultiset::add/negative" {
+#panic
+test "ImmuntableMultiset::add/negative" {
   let _ = @multiset.ImmutableMultiset::new().add(1, times=-1)
 }
 
@@ -54,12 +56,14 @@ test "ImmuntableMultiset::set" {
 }
 
 ///|
-test "panic ImmuntableMultiset::set/zero" {
+#panic
+test "ImmuntableMultiset::set/zero" {
   let _ = @multiset.ImmutableMultiset::new().set(1, times=0)
 }
 
 ///|
-test "panic ImmuntableMultiset::set/negative" {
+#panic
+test "ImmuntableMultiset::set/negative" {
   let _ = @multiset.ImmutableMultiset::new().set(1, times=-1)
 }
 
@@ -106,7 +110,8 @@ test "ImmuntableMultiset::remove/multiple" {
 }
 
 ///|
-test "panic ImmuntableMultiset::remove/zero" {
+#panic
+test "ImmuntableMultiset::remove/zero" {
   let _ = @multiset.ImmutableMultiset::new().remove("test", times=0)
 }
 

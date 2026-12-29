@@ -36,12 +36,14 @@ test "ImmuntableHashMultiset::add/multiple" {
 }
 
 ///|
-test "panic ImmuntableHashMultiset::add/zero" {
+#panic
+test "ImmuntableHashMultiset::add/zero" {
   let _ = @hashmultiset.ImmutableHashMultiset::new().add(1, times=0)
 }
 
 ///|
-test "panic ImmuntableHashMultiset::add/negative" {
+#panic
+test "ImmuntableHashMultiset::add/negative" {
   let _ = @hashmultiset.ImmutableHashMultiset::new().add(1, times=-1)
 }
 
@@ -54,12 +56,14 @@ test "ImmuntableHashMultiset::set" {
 }
 
 ///|
-test "panic ImmuntableHashMultiset::set/zero" {
+#panic
+test "ImmuntableHashMultiset::set/zero" {
   let _ = @hashmultiset.ImmutableHashMultiset::new().set(1, times=0)
 }
 
 ///|
-test "panic ImmuntableHashMultiset::set/negative" {
+#panic
+test "ImmuntableHashMultiset::set/negative" {
   let _ = @hashmultiset.ImmutableHashMultiset::new().set(1, times=-1)
 }
 
@@ -106,7 +110,8 @@ test "ImmuntableHashMultiset::remove/multiple" {
 }
 
 ///|
-test "panic ImmuntableHashMultiset::remove/zero" {
+#panic
+test "ImmuntableHashMultiset::remove/zero" {
   let _ = @hashmultiset.ImmutableHashMultiset::new().remove("test", times=0)
 }
 
